@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于333体育 · 一个资料索引与信息整理的空间</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+            background: linear-gradient(145deg, #fae7d6 0%, #f5d6b3 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            line-height: 1.7;
+            color: #2d2a24;
+        }
+
+        .blog-card {
+            max-width: 820px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px -12px rgba(120, 80, 40, 0.25), 0 8px 20px rgba(0,0,0,0.04);
+            padding: 2.8rem 2.5rem;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(2px);
+        }
+
+        @media (max-width: 600px) {
+            .blog-card {
+                padding: 2rem 1.25rem;
+                border-radius: 28px;
+            }
+        }
+
+        .article-title {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 0.6rem;
+            color: #3e3023;
+            border-left: 6px solid #d9b382;
+            padding-left: 1.1rem;
+        }
+
+        @media (max-width: 600px) {
+            .article-title {
+                font-size: 1.8rem;
+                padding-left: 0.8rem;
+            }
+        }
+
+        .subhead {
+            font-size: 1.05rem;
+            color: #7d6b58;
+            margin-bottom: 2.4rem;
+            font-weight: 400;
+            padding-left: 1.7rem;
+            border-bottom: 1px dashed #e4d4c0;
+            padding-bottom: 1rem;
+        }
+
+        .lead {
+            font-size: 1.1rem;
+            background: #fcf5ed;
+            padding: 1.5rem 1.8rem;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            color: #3b332b;
+            border: 1px solid #eedbc9;
+            box-shadow: inset 0 1px 4px rgba(255,255,240,0.8);
+        }
+
+        .lead strong {
+            color: #7a583a;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1.4rem;
+            text-align: justify;
+        }
+
+        p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .body-text {
+            padding: 0 0.2rem;
+        }
+
+        .body-text a {
+            color: #9b6f47;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 2px solid #e6cdb4;
+            transition: border-color 0.2s, background 0.2s;
+            padding: 0 0.1rem;
+        }
+
+        .body-text a:hover {
+            border-bottom-color: #9b6f47;
+            background: #faf0e6;
+            border-radius: 4px;
+        }
+
+        .highlight-box {
+            background: #faf1e7;
+            border-radius: 28px;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0 1.8rem 0;
+            border-left: 6px solid #d9b382;
+            font-style: normal;
+            color: #3f352c;
+            box-shadow: 0 4px 8px rgba(180, 130, 80, 0.08);
+        }
+
+        .highlight-box .quote-label {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #b68a66;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+            border: 1px solid #dac0a8;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            background: #fffbf7;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0.6rem;
+        }
+        .highlight-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-mini {
+            margin-top: 2.2rem;
+            padding-top: 1.6rem;
+            border-top: 2px solid #eee0d2;
+        }
+
+        .faq-mini h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #4d3c2b;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .faq-mini h3::before {
+            content: "📌";
+            font-size: 1.2rem;
+        }
+
+        .faq-item {
+            display: flex;
+            flex-direction: column;
+            margin: 1rem 0 0.6rem 0;
+            padding-left: 0.3rem;
+        }
+
+        .faq-q {
+            font-weight: 500;
+            color: #624d37;
+            background: #f3e8dc;
+            display: inline-block;
+            padding: 0.1rem 1rem 0.1rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+            width: fit-content;
+        }
+
+        .faq-a {
+            color: #4d4137;
+            padding-left: 1.4rem;
+            font-size: 0.98rem;
+        }
+
+        .closing-note {
+            margin-top: 2.5rem;
+            background: #f6ede3;
+            border-radius: 100px 30px 30px 100px;
+            padding: 1.2rem 2rem;
+            font-size: 1rem;
+            color: #3a322b;
+            display: inline-block;
+            border: 1px solid #e6cfb9;
+            width: auto;
+        }
+
+        .closing-note span {
+            font-weight: 600;
+            color: #7a5a3f;
+        }
+
+        .footnote {
+            margin-top: 2.2rem;
+            font-size: 0.9rem;
+            color: #8f7c6a;
+            text-align: right;
+            border-top: 1px dotted #ddccba;
+            padding-top: 1.2rem;
+        }
+
+        .footnote a {
+            color: #7d634b;
+            text-decoration: none;
+            border-bottom: 1px dotted #cbb59e;
+        }
+
+        .footnote a:hover {
+            color: #4b3827;
+            border-bottom-style: solid;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #dccbbc, transparent);
+            margin: 1.6rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="blog-card">
+        <h1 class="article-title">资料整理手记 · 333体育</h1>
+        <div class="subhead">从信息索引出发，一点一点拼出全貌</div>
+
+        <div class="lead">
+            <strong>写在前面的导语</strong><br>
+            做资料整理这件事，有时就像在旧纸堆里翻线索。关于 <a href="https://root-333sports.com">333体育</a> 这个站点，其实最初只是我书签栏里的一个角落。后来发现里面的内容覆盖面比想象中宽，慢慢就养成了定期翻看的习惯。这篇笔记，就是把一些零散观察和个人索引思路串起来，做个记录。
+        </div>
+
+        <div class="body-text">
+            <p>
+                大概从去年开始，我陆续整理了几个跟运动、赛事数据相关的信息源。坦白说，网络上关于体育类目的内容虽然多，但真正结构清晰、方便交叉对比的地方并不算多。<a href="https://root-333sports.com">333体育</a> 算是其中一个让我觉得能沉淀下来的站点。它的信息排布方式不是那种热闹的门户风格，反而更像一份不断更新的工作文档——有分类、有层级，适合按图索骥地查找。
+            </p>
+            <p>
+                我自己的习惯是先把首页的栏目架构过一遍，再顺着兴趣点逐层打开。这种索引式的浏览节奏，比起被动刷信息流要更省力，也更容易找到自己真正需要的内容。如果你也喜欢先看框架再看细节，那这个站点的目录层级可能会让你觉得顺手。
+            </p>
+            <p>
+                当然，资料整理本身也有它的局限。任何单一站点都很难覆盖所有细分领域，更多时候它扮演的是一个“起点”的角色。我的做法是：从 <a href="https://root-333sports.com">333体育</a> 里找到关键词和趋势描述，然后结合其他公开资料做横向比对。这样既能保持信息来源的多样性，又不至于迷失在碎片里。
+            </p>
+        </div>
+
+        <div class="highlight-box">
+            <div class="quote-label">📖 整理者提示</div>
+            <p>如果你也是第一次接触这个信息源，建议先从“项目分类”或“版块索引”进入，而不是直接跳到最底层的详情页。把整体脉络摸清楚之后，再按自己的需求做标记和摘录，效率会高很多。另外，留意页面内的交叉引用链接——它们往往能帮你连出意想不到的线索。</p>
+        </div>
+
+        <div class="body-text">
+            <p>
+                在整理过程中，我慢慢意识到一件事：很多时候我们缺的不是信息，而是信息之间的连接方式。<a href="https://root-333sports.com">333体育</a> 在这一点上做得比较克制——没有过度推荐，也没有过度包装，更多的是把材料摆出来，让使用者自己判断。这种风格未必适合所有人，但对喜欢“先理解再使用”的人来说，反而是一种信任感。
+            </p>
+            <p>
+                当然，每个人的使用场景都不一样。有人是为了快速查阅某个名词的定义，有人是为了跟踪一段时间的动态变化，也有人只是随便逛逛、找找灵感。这也是为什么我倾向于把它定义为“资料索引型站点”，而不是单纯的资讯站。
+            </p>
+        </div>
+
+        <div class="faq-mini">
+            <h3>一些常见疑问的笔记摘要</h3>
+            <div class="faq-item">
+                <div class="faq-q">Q：资料更新频率如何？</div>
+                <div class="faq-a">从我个人观察来看，内容会不定期补充，但没有固定周期。建议保持浏览器书签，隔一两周浏览一次首页变动即可。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Q：可以直接引用站内数据吗？</div>
+                <div class="faq-a">如果是个人整理或非商业用途，注意标明出处即可。商业或公开引用前，建议自行核实原始来源。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Q：适合完全不了解的新手吗？</div>
+                <div class="faq-a">站点内容有一定基础门槛，但导航结构清晰，可以从概述类页面开始浏览，逐步建立认知。</div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="closing-note">
+            <span>📎 最后想说的</span> —— 资料整理是一个不断修正、不断补充的过程。如果你也在用 <a href="https://root-333sports.com">333体育</a> 作为信息来源，欢迎用你自己的方式去连接和归档。保持好奇，但也要保持判断。
+        </div>
+
+        <div class="footnote">
+            记于一次索引整理之后 · 感谢阅读
+        </div>
+    </div>
+</body>
+</html>
